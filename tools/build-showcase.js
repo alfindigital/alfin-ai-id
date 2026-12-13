@@ -1,5 +1,5 @@
 // Generate the // showcase gallery from Studio manifest.csv and rewrite it into alfin.ai.id/index.html
-console.error("Generator legacy dinonaktifkan. Tambah video di Alfindigital/src/content/videos.ts; baca specs/VIDEO-PORTFOLIO.md.");
+console.error("Generator legacy dinonaktifkan. Tambah video di ../porto-alfindigital-com/src/content/videos.ts. Baca ../porto-alfindigital-com/specs/VIDEO-PORTFOLIO.md.");
 process.exit(1);
 const fs = require("fs"), path = require("path"), cp = require("child_process");
 const RESULT = "C:/Users/GEEKOM A8/Documents/Studio/result";
