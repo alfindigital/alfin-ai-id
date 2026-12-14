@@ -1,14 +1,14 @@
 # alfin.ai.id
 
-Repo lama beserta riwayat Git tersimpan di `Documents/porto/alfin-ai-id`. Galeri aktif berada di `../porto-alfindigital-com/src/content/videos.ts`. Ikuti `../porto-alfindigital-com/specs/VIDEO-PORTFOLIO.md`. Generator showcase lama sengaja menolak eksekusi.
+Repo lama beserta riwayat Git tersimpan di `Documents/porto/alfin-ai-id`. Galeri video dan katalog karya aktif kini berada di `../alfindigital-cv/data/videos.json` dan `../alfindigital-cv/data/works.json`. Generator showcase lama sengaja menolak eksekusi.
 
-Sejak 1 Nov 2026 domain ini **pengalih**, bukan situs: semua alamat `alfin.ai.id` dan `www.alfin.ai.id` dialihkan 301 ke `https://porto.alfindigital.com/` (`/gear` ke `/gear`). Keputusan owner 1 Nov 2026: porto jadi satu-satunya rumah portofolio, karena daftar karya di sini kembar dengan porto dan tokonya 0 order lunas.
+Domain ini **pengalih**, bukan situs: semua alamat `alfin.ai.id` dan `www.alfin.ai.id` dialihkan 301 langsung ke `https://alfindigital.cv/` (`/gear` langsung ke `https://gear.alfindigital.com/`). (Keputusan owner 14 Des 2026: seluruh portofolio dilebur ke `alfindigital.cv`.)
 
 ## Status
 
 Pengalih aktif. Aturan ada di Cloudflare zona `alfin.ai.id`, fase Single Redirects (ruleset `aa29c3389bb94558897852442b0f2393`, 2 aturan). Aturan redirect jalan sebelum Worker, jadi Worker `alfin-ai-id` masih ter-deploy tapi tidak lagi menerima pengunjung. Email domain (Cloudflare Email Routing, 3 MX) tidak tersentuh.
 
-Cek: `curl -sI https://alfin.ai.id/` harus `301` dengan `location: https://porto.alfindigital.com/`.
+Cek: `curl -sI https://alfin.ai.id/` harus `301` dengan `location: https://alfindigital.cv/`, dan `curl -sI https://alfin.ai.id/gear` harus `301` dengan `location: https://gear.alfindigital.com/`.
 
 ## Mengaktifkan situs lagi
 
