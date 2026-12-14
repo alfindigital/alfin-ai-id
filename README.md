@@ -1,21 +1,20 @@
 # alfin.ai.id
 
-Repo lama beserta riwayat Git tersimpan di `Documents/porto/alfin-ai-id`. Galeri video dan katalog karya aktif kini berada di `../alfindigital-cv/data/videos.json` dan `../alfindigital-cv/data/works.json`. Generator showcase lama sengaja menolak eksekusi.
-
-Domain ini **pengalih**, bukan situs: semua alamat `alfin.ai.id` dan `www.alfin.ai.id` dialihkan 301 langsung ke `https://alfindigital.cv/` (`/gear` langsung ke `https://gear.alfindigital.com/`). (Keputusan owner 14 Des 2026: seluruh portofolio dilebur ke `alfindigital.cv`.)
+Repo Worker lama beserta riwayat Git tersimpan di `Documents/porto/alfin-ai-id`. Sejak 14 Des 2026 (ACC owner: domain jangka panjang yang pasti diperpanjang adalah `alfin.ai.id` dan `alfindigital.com`), **domain `https://alfin.ai.id/` menjadi rumah utama CV & portofolio** (kode sumber aktif berada di `../alfindigital-cv`, deploy Cloudflare Pages `alfindigital-cv`). Generator showcase lama di repo ini sengaja menolak eksekusi.
 
 ## Status
 
-Pengalih aktif. Aturan ada di Cloudflare zona `alfin.ai.id`, fase Single Redirects (ruleset `aa29c3389bb94558897852442b0f2393`, 2 aturan). Aturan redirect jalan sebelum Worker, jadi Worker `alfin-ai-id` masih ter-deploy tapi tidak lagi menerima pengunjung. Email domain (Cloudflare Email Routing, 3 MX) tidak tersentuh.
+Domain `alfin.ai.id` & `www.alfin.ai.id` terpasang ke Cloudflare Pages proyek `alfindigital-cv` (proxied CNAME -> `alfindigital-cv.pages.dev`). Aturan Single Redirects di zona `alfin.ai.id` (ruleset `aa29c3389bb94558897852442b0f2393`, 2 aturan):
+1. `/gear*` -> `301` `https://gear.alfindigital.com/`
+2. `www.alfin.ai.id/*` -> `301` `https://alfin.ai.id$path`
 
-Cek: `curl -sI https://alfin.ai.id/` harus `301` dengan `location: https://alfindigital.cv/`, dan `curl -sI https://alfin.ai.id/gear` harus `301` dengan `location: https://gear.alfindigital.com/`.
+Email domain (Cloudflare Email Routing, 3 MX + 4 TXT SPF/DKIM/DMARC) tetap utuh dan tidak tersentuh. Custom domain Worker lama `alfin-ai-id` sudah dilepas; data toko lama (D1 `alfin-store`) tetap tersimpan sebagai arsip (1 user, 2 order pending, 0 lunas).
 
-## Mengaktifkan situs lagi
+Cek: `curl -sI https://alfin.ai.id/` harus `200`, `curl -sI https://www.alfin.ai.id/` harus `301` ke `https://alfin.ai.id/`, dan `curl -sI https://alfin.ai.id/gear` harus `301` ke `https://gear.alfindigital.com/`.
 
-1. Matikan (`enabled: false`) atau hapus 2 aturan redirect itu di dashboard Cloudflare: zona alfin.ai.id, Rules, Redirect Rules.
-2. `npm run sync` (tarik daftar karya dari porto) lalu `npm run deploy`, lalu `npm run verify`.
+## Edit konten situs live `alfin.ai.id`
 
-Data toko lama (D1 `alfin-store`) tetap ada: per 1 Nov 2026 isinya 1 user dan 2 order pending, 0 lunas.
+Semua perubahan konten CV, 57 karya, 42 video, dan jasa video demo dilakukan di `../alfindigital-cv` (`data/*.json`, `templates/*.tpl.html`), lalu jalankan `python tools/build.py && python tools/audit_static.py` dan deploy ke Pages `alfindigital-cv`.
 
 ## Dependensi
 
