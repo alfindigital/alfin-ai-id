@@ -14,7 +14,6 @@ const FOOTER_SET = new Set([
   "https://instagram.com/alfindigitalcom",
   "https://twitter.com/alfindigital",
   "https://t.me/toolsbisnis",
-  "https://wa.me/6289619093961",
 ]);
 
 const unesc = (s) => s.replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"');
@@ -67,6 +66,7 @@ async function main() {
       if (!/^https?:\/\//i.test(url)) continue;
       const title = unesc(text.trim());
       if (!title || FOOTER_SET.has(url)) continue;
+      if (/^https?:\/\/(?:[\w.-]+\.)?(?:wa\.me\/|whatsapp\.com\/send\b)/i.test(url)) continue;
       const note = unesc((row.match(/class="lnote">([\s\S]*?)</) || [])[1] || "").trim();
       const gh = (row.match(/class="gh" href="([^"]+)"/) || [])[1] || null;
       if (gh) oss++;

@@ -30,6 +30,11 @@ const PUBLIC_DIRS = [
   { dir: "img/device", exts: [".webp", ".jpg", ".jpeg", ".png", ".avif"] },
 ];
 
+const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+if (/href\s*=\s*["'](?:tel:|mailto:|(?:https?:)?\/\/(?:[\w.-]+\.)?(?:wa\.me\/|whatsapp\.com\/send\b))/i.test(home)) {
+  throw new Error("Personal contact link in index.html");
+}
+
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
