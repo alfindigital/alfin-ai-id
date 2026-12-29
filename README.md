@@ -1,27 +1,23 @@
-# alfin.ai.id
+# alfin.ai.id · arsip Worker
 
-Repo Worker lama beserta riwayat Git tersimpan di `Documents/porto/alfin-ai-id`. Sejak 14 Des 2026 (ACC owner: domain jangka panjang yang pasti diperpanjang adalah `alfin.ai.id` dan `alfindigital.com`), **domain `https://alfin.ai.id/` menjadi rumah utama CV & portofolio** (kode sumber aktif berada di `../alfindigital-cv`, deploy Cloudflare Pages `alfindigital-cv`). Generator showcase lama di repo ini sengaja menolak eksekusi.
+Repositori ini menyimpan versi lama halaman profil yang memakai Cloudflare Workers.
+Sejak 14 Desember 2026, [portofolio aktif](https://alfin.ai.id/) dikelola terpisah di Cloudflare Pages.
+Perubahan di repositori ini tidak memperbarui situs tersebut.
 
-## Status
+## Periksa salinan lokal
 
-Domain `alfin.ai.id` & `www.alfin.ai.id` terpasang ke Cloudflare Pages proyek `alfindigital-cv` (proxied CNAME -> `alfindigital-cv.pages.dev`). Aturan Single Redirects di zona `alfin.ai.id` (ruleset `aa29c3389bb94558897852442b0f2393`, 2 aturan):
-1. `/gear*` -> `301` `https://gear.alfindigital.com/`
-2. `www.alfin.ai.id/*` -> `301` `https://alfin.ai.id$path`
+Gunakan Node.js 22 atau lebih baru. Jalankan dari akar repositori.
 
-Email domain (Cloudflare Email Routing, 3 MX + 4 TXT SPF/DKIM/DMARC) tetap utuh dan tidak tersentuh. Custom domain Worker lama `alfin-ai-id` sudah dilepas; data toko lama (D1 `alfin-store`) tetap tersimpan sebagai arsip (1 user, 2 order pending, 0 lunas).
+```sh
+node --test tools/archive.test.js
+npm run build
+```
 
-Cek: `curl -sI https://alfin.ai.id/` harus `200`, `curl -sI https://www.alfin.ai.id/` harus `301` ke `https://alfin.ai.id/`, dan `curl -sI https://alfin.ai.id/gear` harus `301` ke `https://gear.alfindigital.com/`.
+Tes memeriksa tautan kontak dan memastikan generator galeri lama tetap berhenti.
+Perintah build membuat ulang `dist/` dari daftar berkas di [tools/build-dist.js](tools/build-dist.js).
+Simpan perubahan di berkas sumber karena isi `dist/` akan diganti.
 
-## Edit konten situs live `alfin.ai.id`
+Skrip sinkronisasi, pemeriksaan layanan lama, dan publikasi bergantung pada infrastruktur yang sudah dipensiunkan.
+Jangan jalankan skrip tersebut untuk memperbarui [galeri video](https://alfin.ai.id/video/).
 
-Semua perubahan konten CV, 57 karya, 42 video, dan jasa video demo dilakukan di `../alfindigital-cv` (`data/*.json`, `templates/*.tpl.html`), lalu jalankan `python tools/build.py && python tools/audit_static.py` dan deploy ke Pages `alfindigital-cv`.
-
-## Dependensi
-
-`package.json` memaksa `undici` ^7.30.1 lewat `overrides` (wrangler/miniflare terbaru masih membawa 7.28.x yang rentan, Dependabot alert #3).
-
-## Dokumen
-
-- checkpoints/: catatan sesi
-- HANDOFF.md: riwayat versi situs sebelum jadi pengalih
-- LICENSE: MIT
+[Lisensi MIT](LICENSE)

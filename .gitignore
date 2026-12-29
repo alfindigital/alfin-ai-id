@@ -5,3 +5,6 @@ fonts.css.tmp
 .wrangler/
 live.html
 porto.html
+/checkpoints/
+/CHECKPOINT.md
+/HANDOFF.md
